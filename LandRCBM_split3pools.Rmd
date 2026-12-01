@@ -15,7 +15,7 @@ editor_options:
 # LandRCBM_split3pools
 
 :::{.rmdimportant}
-This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here]("https://github.com/PredictiveEcology/LandRCBM_split3pools/issues").
+This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/LandRCBM_split3pools/issues).
 :::
 
 ## Overview

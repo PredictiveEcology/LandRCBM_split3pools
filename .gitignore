@@ -9,3 +9,4 @@ figures/
 .secrets
 .Rprofile
 /LandRCBM_split3pools.html
+*.html
