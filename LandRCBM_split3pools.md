@@ -32,20 +32,99 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 
 The inputs of [LandRCBM_split3pools](https://github.com/PredictiveEcology/LandRCBM_split3pools) are a combination of outputs from `LandR`, data to convert total above ground biomass into biomass of merchantable, foliage and other wood pools, and outputs in `spadesCBM`.
 
-The default inputs are for the Western Boreal Regional Integrated Assessment (RIA) study area. Most inputs are expected to be provided by other modules (`CBMdefault`, `Biomass_core`, `Biomass_yieldTables`, `Biomass_borealDataPrep`, etc.).
-
-| Name              | Class      | Description                            | Source          |
-|-------------------|------------|----------------------------------------|-----------------|
-| cohortData        | Data table | Table with cohort-level attributes     | Biomass_borealDataPrep |
-| pixelGroupMap     | Spatraster | Pixel group map from LandR Groups pixels that share the same cohort composition | Biomass_borealDataPrep |
-| standDT           | Data table | Table of stand attributes. Stands can have 1 or more cohorts | CBM_dataPrep |
-| cbm_vars          | list       | List of 5 data tables: key, parameters, pools, flux, and state | CBM_core |
-| table6tb          | Data table | Boudewyn table with proportion model parameters | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table6_tb.csv)|
-| table7tb          | Data table | Boudewyn table with caps on proportion models | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table7_tb.csv)|
-| tableMerch        | Data table | Parameters for estimation of merchantable proportion of stemwood | [Google Drive](https://drive.google.com/file/d/1wa2QMd7Eo-bPpfigchdpPPPxo7NVpPiC) |
-| yieldTablesCumulative | Data table | Yield tables intended to supply CBM spinup requirements | Biomass_yieldTables |
-| yieldTablesId     | Data table | Table spatially linking yield tables to pixels | Biomass_yieldTables |
-
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module input objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+   <th style="text-align:left;"> Source </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> cohortData </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Total above ground biomass (g/m^2) of each cohorts by pixel groups. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> pixelGroupMap </td>
+   <td style="text-align:left;"> SpatRaster </td>
+   <td style="text-align:left;"> Map of pixel group from LandR. Group of pixels that shares the same cohort composition. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> standDT </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Table of stand attributes. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cbm_vars </td>
+   <td style="text-align:left;"> list </td>
+   <td style="text-align:left;"> List of 5 data tables defining active cohorts in the current year: key, parameters, pools, flux, and state. This is created initially during the spinup and updated each year. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table6tb </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Boudewyn et al. (2007) an alternative set of proportion model parameters to use when total biomass per hectare in tonnes (tb = stem wood + stem bark + branches + foliage) is the independent variable instead of gross merchantable volume per hectare. </td>
+   <td style="text-align:left;">
+<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table6_tb.csv"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table7tb </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Boudewyn et al. (2007) an alternative set of caps on proportion models to use in conjunction with the alternative set of proportion models when total biomass per hectare in tonnes (tb = stem wood + stem bark + branches + foliage) is the independent variable instead of gross merchantable volume per hectare. </td>
+   <td style="text-align:left;">
+<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table7_tb.csv"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> tableMerch </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Parameters to estimate the proportion of stemwood biomass that is merchantable estimated by approximating the relationship between stemwood biomass and nonmerchfactor predicted by equation 2 of Boudewyn et al. (2007). </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1wa2QMd7Eo-bPpfigchdpPPPxo7NVpPiC"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> yieldTablesCumulative </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Yield Tables intended to supply the requirements for a CBM spinup. Columns are `yieldTableIndex`, `age`, `speciesCode`, `biomass`. `yieldTableIndex` is the growth curve identifier that depends on species combination. `biomass` is the biomass for the given species at the pixel age. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> yieldTablesId </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> A data.table linking spatially the `yieldTableIndex`. Columns are `pixelIndex` and `yieldTableIndex`. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> sppEquiv </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Optional. Table of species equivalencies. See `LandR::sppEquivalencies_CA`. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+</tbody>
+</table>
 
 ## Module functioning
 

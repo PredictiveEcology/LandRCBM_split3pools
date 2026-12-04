@@ -35,20 +35,18 @@ paste("-", as.character(SpaDES.core::moduleMetadata(module = moduleName, path = 
 
 The inputs of [LandRCBM_split3pools](https://github.com/PredictiveEcology/LandRCBM_split3pools) are a combination of outputs from `LandR`, data to convert total above ground biomass into biomass of merchantable, foliage and other wood pools, and outputs in `spadesCBM`.
 
-The default inputs are for the Western Boreal Regional Integrated Assessment (RIA) study area. Most inputs are expected to be provided by other modules (`CBMdefault`, `Biomass_core`, `Biomass_yieldTables`, `Biomass_borealDataPrep`, etc.).
-
-| Name              | Class      | Description                            | Source          |
-|-------------------|------------|----------------------------------------|-----------------|
-| cohortData        | Data table | Table with cohort-level attributes     | Biomass_borealDataPrep |
-| pixelGroupMap     | Spatraster | Pixel group map from LandR Groups pixels that share the same cohort composition | Biomass_borealDataPrep |
-| standDT           | Data table | Table of stand attributes. Stands can have 1 or more cohorts | CBM_dataPrep |
-| cbm_vars          | list       | List of 5 data tables: key, parameters, pools, flux, and state | CBM_core |
-| table6tb          | Data table | Boudewyn table with proportion model parameters | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table6_tb.csv)|
-| table7tb          | Data table | Boudewyn table with caps on proportion models | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table7_tb.csv)|
-| tableMerch        | Data table | Parameters for estimation of merchantable proportion of stemwood | [Google Drive](https://drive.google.com/file/d/1wa2QMd7Eo-bPpfigchdpPPPxo7NVpPiC) |
-| yieldTablesCumulative | Data table | Yield tables intended to supply CBM spinup requirements | Biomass_yieldTables |
-| yieldTablesId     | Data table | Table spatially linking yield tables to pixels | Biomass_yieldTables |
-
+```{r inputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_inputs <- SpaDES.core::moduleInputs(moduleName, "..")
+data.table::as.data.table(df_inputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc,
+  Source      = sapply(sourceURL, function(x) ifelse(is.na(x), x, "link"))
+)] |>
+  knitr::kable(caption = "List of module input objects and their description.") |>
+  kableExtra::column_spec(4, link = df_inputs$sourceURL) |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Module functioning
 
