@@ -152,7 +152,7 @@ The merchantable proportion of stemwood biomass is calculated in this way for ea
 ![](https://raw.githubusercontent.com/PredictiveEcology/LandRCBM/main/manual/images/merchantabilityFit1.png){fig-align="center" width="650"}
 *figure 1: comparison between merchantable proportion curves from the fitted function used in `Biomass_yieldTables` and the equations from @boudewyn2007 for a number of species*
 
-### Outputs
+## Outputs
 
 ```{r outputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
 df_outputs <- SpaDES.core::moduleOutputs(moduleName, "..")
@@ -165,7 +165,7 @@ data.table::as.data.table(df_outputs)[, .(
   kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
 ```
 
-### Links to other modules
+## Links to other modules
 
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_datPrep](https://github.com/PredictiveEcology/CBM_dataPrep)

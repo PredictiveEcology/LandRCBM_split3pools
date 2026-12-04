@@ -281,7 +281,7 @@ The merchantable proportion of stemwood biomass is calculated in this way for ea
 ![](https://raw.githubusercontent.com/PredictiveEcology/LandRCBM/main/manual/images/merchantabilityFit1.png){fig-align="center" width="650"}
 *figure 1: comparison between merchantable proportion curves from the fitted function used in `Biomass_yieldTables` and the equations from @boudewyn2007 for a number of species*
 
-### Outputs
+## Outputs
 
 <table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>List of module output objects and their description.</caption>
@@ -326,7 +326,7 @@ The merchantable proportion of stemwood biomass is calculated in this way for ea
 </tbody>
 </table>
 
-### Links to other modules
+## Links to other modules
 
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_datPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
