@@ -1,7 +1,7 @@
 ---
 title: "LandRCBM Manual"
-subtitle: "v. "
 author: "Dominique Caron, Camille Giuliano, Susan Murray"
+subtitle: "v.0.0.0.9000"
 date: "Last updated: 2026-12-04"
 output:
   html_document:

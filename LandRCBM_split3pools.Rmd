@@ -1,6 +1,6 @@
 ---
 title: "LandRCBM Manual"
-subtitle: "`r paste('v.', Sys.getenv('SpadesCBM_MAN_VERSION'))`"
+subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'LandRCBM_split3pools', path = '..')$version`"
 author: "Dominique Caron, Camille Giuliano, Susan Murray"
 date: "Last updated: `r Sys.Date()`"
 output:
