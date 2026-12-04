@@ -126,6 +126,72 @@ The inputs of [LandRCBM_split3pools](https://github.com/PredictiveEcology/LandRC
 </tbody>
 </table>
 
+### Parameters
+
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module parameters and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Default </th>
+   <th style="text-align:left;"> Range </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> minMerchantableAge </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> 15 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Minimum age for which a cohort can have wood considered merchantable. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plots </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> screen </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Used by Plots function, which can be optionally used here </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plotInitialTime </td>
+   <td style="text-align:left;"> numeric </td>
+   <td style="text-align:left;"> 0 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Describes the simulation time at which the first plot event should occur. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plotInterval </td>
+   <td style="text-align:left;"> numeric </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Describes the simulation time interval between plot events. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plotNumPixGroup </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> 10 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> When plotting the yield curves, this is how many unique pixel groups will be randomly selected and plotted. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plotMaps </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Controls whether maps should be plotted or not. Set to `FALSE` if `P(sim)$.plots == NA` </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .useCache </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> postSpin.... </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Should caching of events or module be used? </td>
+  </tr>
+</tbody>
+</table>
+
 ## Module functioning
 
 ### Events
