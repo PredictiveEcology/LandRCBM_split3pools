@@ -1,7 +1,6 @@
 ---
 title: "LandRCBM Manual"
 subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'LandRCBM_split3pools', path = '..')$version`"
-author: "Dominique Caron, Camille Giuliano, Susan Murray"
 date: "Last updated: `r Sys.Date()`"
 output:
   html_document:
@@ -9,7 +8,9 @@ output:
 editor_options: 
   chunk_output_type: console
 ---
-```{r setup-CBM_core, include = FALSE}
+```{r setup, include = FALSE}
+moduleName <- "LandRCBM_split3pools"
+options(knitr.kable.NA = '')
 ```
 
 # LandRCBM_split3pools
@@ -21,6 +22,14 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 ## Overview
 
 `LandRCBM_split3pools` translates forest landscape dynamics simulated from `LandR` compatible with the `spadesCBM`. The module provides the annual increments for the three above ground biomass pools: merchantable, foliage, and  other. It does so for the yield tables which are used during the spinup event of `spadesCBM`, and for the annual cohort data which are used for the annual event of `spadesCBM`. 
+
+### Authors
+
+```{r authors, results = 'asis', echo = FALSE}
+paste("-", as.character(SpaDES.core::moduleMetadata(module = moduleName, path = "..")$authors)) |>
+  paste(collapse = "\n") |> 
+  cat()
+```
 
 ## Inputs
 

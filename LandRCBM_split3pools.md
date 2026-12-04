@@ -1,6 +1,5 @@
 ---
 title: "LandRCBM Manual"
-author: "Dominique Caron, Camille Giuliano, Susan Murray"
 subtitle: "v.0.0.0.9000"
 date: "Last updated: 2026-12-04"
 output:
@@ -20,6 +19,14 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 ## Overview
 
 `LandRCBM_split3pools` translates forest landscape dynamics simulated from `LandR` compatible with the `spadesCBM`. The module provides the annual increments for the three above ground biomass pools: merchantable, foliage, and  other. It does so for the yield tables which are used during the spinup event of `spadesCBM`, and for the annual cohort data which are used for the annual event of `spadesCBM`. 
+
+### Authors
+
+- Celine Boisvenue <cboivenue@gmail.com> [aut, cre]
+- Dominique Caron <dominique.caron@nrcan-rncan.gc.ca> [aut]
+- Susan Murray <murray.e.susan@gmail.com> [ctb]
+- Camille Giuliano <camsgiu@gmail.com> [ctb]
+- Alex M Chubaty <achubaty@for-cast.ca> [ctb]
 
 ## Inputs
 
