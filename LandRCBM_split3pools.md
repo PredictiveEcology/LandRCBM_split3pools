@@ -2,7 +2,7 @@
 title: "LandRCBM Manual"
 subtitle: "v. "
 author: "Dominique Caron, Camille Giuliano, Susan Murray"
-date: "May 25, 2026"
+date: "Last updated: 2026-12-04"
 output:
   html_document:
     keep_md: yes
@@ -14,7 +14,7 @@ editor_options:
 # LandRCBM_split3pools
 
 :::{.rmdimportant}
-This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here]("https://github.com/PredictiveEcology/LandRCBM_split3pools/issues").
+This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/LandRCBM_split3pools/issues).
 :::
 
 ## Overview
