@@ -1,14 +1,13 @@
 ---
-title: "LandRCBM Manual"
+title: "LandRCBM_split3pools"
 subtitle: "v.0.0.0.9000"
 date: "Last updated: 2026-12-04"
 output:
   html_document:
     keep_md: yes
-editor_options: 
+editor_options:
   chunk_output_type: console
 ---
-
 
 # LandRCBM_split3pools
 
