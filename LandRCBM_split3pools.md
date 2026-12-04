@@ -329,7 +329,7 @@ The merchantable proportion of stemwood biomass is calculated in this way for ea
 ## Links to other modules
 
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
-- [CBM_datPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
+- [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
 - [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass)
 - [CBM_core](https://github.com/PredictiveEcology/CBM_core)
 - [Biomass_borealDataPrep](https://github.com/PredictiveEcology/Biomass_borealDataPrep)
