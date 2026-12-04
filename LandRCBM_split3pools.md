@@ -284,15 +284,48 @@ The merchantable proportion of stemwood biomass is calculated in this way for ea
 
 ### Outputs
 
-| Name              | Class      | Description                                                     |
-|-------------------|------------|-----------------------------------------------------------------|
-| aboveGroundBiomass | Data table | Above ground biomass in each pool for each pixel and cohort    |
-| cbm_vars          | List       | List of 5 data tables: key, parameters, pools, flux, and state  |
-| cohortDT          | Data table | Table of cohort-level attributes                                |
-| gcIncrements      | Data table | Growth increment matrix. Provides increments for each pool in each pixel and cohort |
-| gcMeta            | Data table | Growth curve metadata                                           |
-| summaryAGB        | Data table | Sum of carbon mass for each species and above ground pools at each time step |
-
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module output objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> aboveGroundBiomass </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Above ground biomass (metric tonnes of carbon/ha) in each pool for each pixel and cohort. Gets updated at each timestep. Columns are `pixelIndex`, `speciesCode`, `age`, `merch`, `foliage`, and `other`. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cbm_vars </td>
+   <td style="text-align:left;"> list </td>
+   <td style="text-align:left;"> List of 5 data tables defining active cohorts in the current year: key, parameters, pools, flux, and state. This is created initially during the spinup and updated each year. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cohortDT </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Cohort-level information. Columns are `cohortID`, `pixelIndex`, `age`, and `gcID`. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> gcIncrements </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Increments (metric tonnes of carbon/ha) in each pool for each pixel and cohort. Gets updated at each timestep. Columns are `gcID`, `age`,`merch_inc`, `foliage_inc`, and `other_inc`. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> gcMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve-level information. Columns are `gcID`, `speciesCode`, and `sw` </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> summaryAGB </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Sum of carbon mass for each species and above ground pool at each timestep across the landscape. Columns are `year`, `speciesCode`, `merch`, `foliage`, `other`. </td>
+  </tr>
+</tbody>
+</table>
 
 ### Links to other modules
 

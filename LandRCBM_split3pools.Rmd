@@ -155,15 +155,16 @@ The merchantable proportion of stemwood biomass is calculated in this way for ea
 
 ### Outputs
 
-| Name              | Class      | Description                                                     |
-|-------------------|------------|-----------------------------------------------------------------|
-| aboveGroundBiomass | Data table | Above ground biomass in each pool for each pixel and cohort    |
-| cbm_vars          | List       | List of 5 data tables: key, parameters, pools, flux, and state  |
-| cohortDT          | Data table | Table of cohort-level attributes                                |
-| gcIncrements      | Data table | Growth increment matrix. Provides increments for each pool in each pixel and cohort |
-| gcMeta            | Data table | Growth curve metadata                                           |
-| summaryAGB        | Data table | Sum of carbon mass for each species and above ground pools at each time step |
-
+```{r outputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_outputs <- SpaDES.core::moduleOutputs(moduleName, "..")
+data.table::as.data.table(df_outputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc
+)] |>
+  knitr::kable(caption = "List of module output objects and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ### Links to other modules
 
