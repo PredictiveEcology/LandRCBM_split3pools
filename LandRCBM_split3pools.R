@@ -6,7 +6,7 @@ defineModule(sim, list(
   authors = c(
     person("Céline", "Boisvenue", email = "celine.boisvenue@nrcan-rncan.gc.ca", role = c("aut", "cre")),
     person("Dominique", "Caron", email = "dominique.caron@nrcan-rncan.gc.ca", role = c("aut")),
-    person("Susan",   "Murray",    email = "murray.e.susan@gmail.com",           role = c("ctb")),
+    person("Susan",     "Murray",    email = "murray.e.susan@gmail.com",         role = c("aut")),
     person("Camille", "Giuliano",  email = "camsgiu@gmail.com",                  role = c("ctb"))
   ),
   childModules = character(0),
