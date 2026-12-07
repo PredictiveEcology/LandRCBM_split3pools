@@ -4,7 +4,7 @@ defineModule(sim, list(
                       "it into the 3 required CBM pools."),
   keywords = "",
   authors = c(
-    person("Celine", "Boisvenue", email = "cboivenue@gmail.com", role = c("aut", "cre")),
+    person("Céline", "Boisvenue", email = "celine.boisvenue@nrcan-rncan.gc.ca", role = c("aut", "cre")),
     person("Dominique", "Caron", email = "dominique.caron@nrcan-rncan.gc.ca", role = c("aut")),
     person("Susan",   "Murray",    email = "murray.e.susan@gmail.com",           role = c("ctb")),
     person("Camille", "Giuliano",  email = "camsgiu@gmail.com",                  role = c("ctb"))
