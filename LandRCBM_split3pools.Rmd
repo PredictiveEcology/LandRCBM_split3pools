@@ -1,45 +1,66 @@
 ---
-title: "LandRCBM Manual"
-subtitle: "`r paste('v.', Sys.getenv('SpadesCBM_MAN_VERSION'))`"
-author: "Dominique Caron, Camille Giuliano, Susan Murray"
-date: "May 25, 2026"
+title: "LandRCBM_split3pools"
+subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'LandRCBM_split3pools', path = '..')$version`"
+date: "Last updated: `r Sys.Date()`"
 output:
   html_document:
     keep_md: yes
-editor_options: 
+editor_options:
   chunk_output_type: console
 ---
-```{r setup-CBM_core, include = FALSE}
+```{r setup, include = FALSE}
+moduleName <- "LandRCBM_split3pools"
+options(knitr.kable.NA = '')
 ```
-
 # LandRCBM_split3pools
 
 :::{.rmdimportant}
-This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here]("https://github.com/PredictiveEcology/LandRCBM_split3pools/issues").
+This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/LandRCBM_split3pools/issues).
 :::
 
 ## Overview
 
 `LandRCBM_split3pools` translates forest landscape dynamics simulated from `LandR` compatible with the `spadesCBM`. The module provides the annual increments for the three above ground biomass pools: merchantable, foliage, and  other. It does so for the yield tables which are used during the spinup event of `spadesCBM`, and for the annual cohort data which are used for the annual event of `spadesCBM`. 
 
+### Authors
+
+```{r authors, results = 'asis', echo = FALSE}
+paste("-", as.character(SpaDES.core::moduleMetadata(module = moduleName, path = "..")$authors)) |>
+  paste(collapse = "\n") |> 
+  cat()
+```
+
 ## Inputs
 
 The inputs of [LandRCBM_split3pools](https://github.com/PredictiveEcology/LandRCBM_split3pools) are a combination of outputs from `LandR`, data to convert total above ground biomass into biomass of merchantable, foliage and other wood pools, and outputs in `spadesCBM`.
 
-The default inputs are for the Western Boreal Regional Integrated Assessment (RIA) study area. Most inputs are expected to be provided by other modules (`CBMdefault`, `Biomass_core`, `Biomass_yieldTables`, `Biomass_borealDataPrep`, etc.).
+```{r inputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_inputs <- SpaDES.core::moduleInputs(moduleName, "..")
+data.table::as.data.table(df_inputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc,
+  Source      = sapply(sourceURL, function(x) ifelse(is.na(x), x, "link"))
+)] |>
+  knitr::kable(caption = "List of module input objects and their description.") |>
+  kableExtra::column_spec(4, link = df_inputs$sourceURL) |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
-| Name              | Class      | Description                            | Source          |
-|-------------------|------------|----------------------------------------|-----------------|
-| cohortData        | Data table | Table with cohort-level attributes     | Biomass_borealDataPrep |
-| pixelGroupMap     | Spatraster | Pixel group map from LandR Groups pixels that share the same cohort composition | Biomass_borealDataPrep |
-| standDT           | Data table | Table of stand attributes. Stands can have 1 or more cohorts | CBM_dataPrep |
-| cbm_vars          | list       | List of 5 data tables: key, parameters, pools, flux, and state | CBM_core |
-| table6tb          | Data table | Boudewyn table with proportion model parameters | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table6_tb.csv)|
-| table7tb          | Data table | Boudewyn table with caps on proportion models | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table7_tb.csv)|
-| tableMerch        | Data table | Parameters for estimation of merchantable proportion of stemwood | [Google Drive](https://drive.google.com/file/d/1wa2QMd7Eo-bPpfigchdpPPPxo7NVpPiC) |
-| yieldTablesCumulative | Data table | Yield tables intended to supply CBM spinup requirements | Biomass_yieldTables |
-| yieldTablesId     | Data table | Table spatially linking yield tables to pixels | Biomass_yieldTables |
+### Parameters
 
+```{r params, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_params <- SpaDES.core::moduleParams(moduleName, "..")
+data.table::as.data.table(df_params)[, .(
+  Name        = paramName,
+  Class       = paramClass,
+  Default     = default,
+  Range       = mapply(function(min, max) paste(na.omit(c(min, max)), collapse = " - "), min, max),
+  Description = paramDesc
+)] |>
+  knitr::kable(caption = "List of module parameters and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Module functioning
 
@@ -131,22 +152,23 @@ The merchantable proportion of stemwood biomass is calculated in this way for ea
 ![](https://raw.githubusercontent.com/PredictiveEcology/LandRCBM/main/manual/images/merchantabilityFit1.png){fig-align="center" width="650"}
 *figure 1: comparison between merchantable proportion curves from the fitted function used in `Biomass_yieldTables` and the equations from @boudewyn2007 for a number of species*
 
-### Outputs
+## Outputs
 
-| Name              | Class      | Description                                                     |
-|-------------------|------------|-----------------------------------------------------------------|
-| aboveGroundBiomass | Data table | Above ground biomass in each pool for each pixel and cohort    |
-| cbm_vars          | List       | List of 5 data tables: key, parameters, pools, flux, and state  |
-| cohortDT          | Data table | Table of cohort-level attributes                                |
-| gcIncrements      | Data table | Growth increment matrix. Provides increments for each pool in each pixel and cohort |
-| gcMeta            | Data table | Growth curve metadata                                           |
-| summaryAGB        | Data table | Sum of carbon mass for each species and above ground pools at each time step |
+```{r outputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_outputs <- SpaDES.core::moduleOutputs(moduleName, "..")
+data.table::as.data.table(df_outputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc
+)] |>
+  knitr::kable(caption = "List of module output objects and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
-
-### Links to other modules
+## Links to other modules
 
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
-- [CBM_datPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
+- [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
 - [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass)
 - [CBM_core](https://github.com/PredictiveEcology/CBM_core)
 - [Biomass_borealDataPrep](https://github.com/PredictiveEcology/Biomass_borealDataPrep)
