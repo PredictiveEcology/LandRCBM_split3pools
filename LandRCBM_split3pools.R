@@ -7,8 +7,7 @@ defineModule(sim, list(
     person("Celine", "Boisvenue", email = "cboivenue@gmail.com", role = c("aut", "cre")),
     person("Dominique", "Caron", email = "dominique.caron@nrcan-rncan.gc.ca", role = c("aut")),
     person("Susan",   "Murray",    email = "murray.e.susan@gmail.com",           role = c("ctb")),
-    person("Camille", "Giuliano",  email = "camsgiu@gmail.com",                  role = c("ctb")),
-    person("Alex M", "Chubaty", email = "achubaty@for-cast.ca", role = "ctb")
+    person("Camille", "Giuliano",  email = "camsgiu@gmail.com",                  role = c("ctb"))
   ),
   childModules = character(0),
   version = list(LandRCBM_split3pools = "0.0.0.9000"),
