@@ -1,195 +1,44 @@
 ---
-title: "LandRCBM_split3pools"
-subtitle: "v.0.0.0.9000"
-date: "Last updated: 2026-12-04"
+title: "LandRCBM Manual"
+subtitle: "v. "
+author: "Dominique Caron, Camille Giuliano, Susan Murray"
+date: "May 25, 2026"
 output:
   html_document:
     keep_md: yes
-editor_options:
+editor_options: 
   chunk_output_type: console
 ---
+
 
 # LandRCBM_split3pools
 
 :::{.rmdimportant}
-This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/LandRCBM_split3pools/issues).
+This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here]("https://github.com/PredictiveEcology/LandRCBM_split3pools/issues").
 :::
 
 ## Overview
 
 `LandRCBM_split3pools` translates forest landscape dynamics simulated from `LandR` compatible with the `spadesCBM`. The module provides the annual increments for the three above ground biomass pools: merchantable, foliage, and  other. It does so for the yield tables which are used during the spinup event of `spadesCBM`, and for the annual cohort data which are used for the annual event of `spadesCBM`. 
 
-### Authors
-
-- Celine Boisvenue <cboivenue@gmail.com> [aut, cre]
-- Dominique Caron <dominique.caron@nrcan-rncan.gc.ca> [aut]
-- Susan Murray <murray.e.susan@gmail.com> [ctb]
-- Camille Giuliano <camsgiu@gmail.com> [ctb]
-- Alex M Chubaty <achubaty@for-cast.ca> [ctb]
-
 ## Inputs
 
 The inputs of [LandRCBM_split3pools](https://github.com/PredictiveEcology/LandRCBM_split3pools) are a combination of outputs from `LandR`, data to convert total above ground biomass into biomass of merchantable, foliage and other wood pools, and outputs in `spadesCBM`.
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
-<caption>List of module input objects and their description.</caption>
- <thead>
-  <tr>
-   <th style="text-align:left;"> Name </th>
-   <th style="text-align:left;"> Class </th>
-   <th style="text-align:left;"> Description </th>
-   <th style="text-align:left;"> Source </th>
-  </tr>
- </thead>
-<tbody>
-  <tr>
-   <td style="text-align:left;"> cohortData </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Total above ground biomass (g/m^2) of each cohorts by pixel groups. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> pixelGroupMap </td>
-   <td style="text-align:left;"> SpatRaster </td>
-   <td style="text-align:left;"> Map of pixel group from LandR. Group of pixels that shares the same cohort composition. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> standDT </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Table of stand attributes. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> cbm_vars </td>
-   <td style="text-align:left;"> list </td>
-   <td style="text-align:left;"> List of 5 data tables defining active cohorts in the current year: key, parameters, pools, flux, and state. This is created initially during the spinup and updated each year. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> table6tb </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Boudewyn et al. (2007) an alternative set of proportion model parameters to use when total biomass per hectare in tonnes (tb = stem wood + stem bark + branches + foliage) is the independent variable instead of gross merchantable volume per hectare. </td>
-   <td style="text-align:left;">
-<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table6_tb.csv"> link </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> table7tb </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Boudewyn et al. (2007) an alternative set of caps on proportion models to use in conjunction with the alternative set of proportion models when total biomass per hectare in tonnes (tb = stem wood + stem bark + branches + foliage) is the independent variable instead of gross merchantable volume per hectare. </td>
-   <td style="text-align:left;">
-<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table7_tb.csv"> link </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> tableMerch </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Parameters to estimate the proportion of stemwood biomass that is merchantable estimated by approximating the relationship between stemwood biomass and nonmerchfactor predicted by equation 2 of Boudewyn et al. (2007). </td>
-   <td style="text-align:left;">
-<a href="https://drive.google.com/file/d/1wa2QMd7Eo-bPpfigchdpPPPxo7NVpPiC"> link </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> yieldTablesCumulative </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Yield Tables intended to supply the requirements for a CBM spinup. Columns are `yieldTableIndex`, `age`, `speciesCode`, `biomass`. `yieldTableIndex` is the growth curve identifier that depends on species combination. `biomass` is the biomass for the given species at the pixel age. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> yieldTablesId </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> A data.table linking spatially the `yieldTableIndex`. Columns are `pixelIndex` and `yieldTableIndex`. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> sppEquiv </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Optional. Table of species equivalencies. See `LandR::sppEquivalencies_CA`. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-</tbody>
-</table>
+The default inputs are for the Western Boreal Regional Integrated Assessment (RIA) study area. Most inputs are expected to be provided by other modules (`CBMdefault`, `Biomass_core`, `Biomass_yieldTables`, `Biomass_borealDataPrep`, etc.).
 
-### Parameters
+| Name              | Class      | Description                            | Source          |
+|-------------------|------------|----------------------------------------|-----------------|
+| cohortData        | Data table | Table with cohort-level attributes     | Biomass_borealDataPrep |
+| pixelGroupMap     | Spatraster | Pixel group map from LandR Groups pixels that share the same cohort composition | Biomass_borealDataPrep |
+| standDT           | Data table | Table of stand attributes. Stands can have 1 or more cohorts | CBM_dataPrep |
+| cbm_vars          | list       | List of 5 data tables: key, parameters, pools, flux, and state | CBM_core |
+| table6tb          | Data table | Boudewyn table with proportion model parameters | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table6_tb.csv)|
+| table7tb          | Data table | Boudewyn table with caps on proportion models | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table7_tb.csv)|
+| tableMerch        | Data table | Parameters for estimation of merchantable proportion of stemwood | [Google Drive](https://drive.google.com/file/d/1wa2QMd7Eo-bPpfigchdpPPPxo7NVpPiC) |
+| yieldTablesCumulative | Data table | Yield tables intended to supply CBM spinup requirements | Biomass_yieldTables |
+| yieldTablesId     | Data table | Table spatially linking yield tables to pixels | Biomass_yieldTables |
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
-<caption>List of module parameters and their description.</caption>
- <thead>
-  <tr>
-   <th style="text-align:left;"> Name </th>
-   <th style="text-align:left;"> Class </th>
-   <th style="text-align:left;"> Default </th>
-   <th style="text-align:left;"> Range </th>
-   <th style="text-align:left;"> Description </th>
-  </tr>
- </thead>
-<tbody>
-  <tr>
-   <td style="text-align:left;"> minMerchantableAge </td>
-   <td style="text-align:left;"> integer </td>
-   <td style="text-align:left;"> 15 </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Minimum age for which a cohort can have wood considered merchantable. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .plots </td>
-   <td style="text-align:left;"> character </td>
-   <td style="text-align:left;"> screen </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Used by Plots function, which can be optionally used here </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .plotInitialTime </td>
-   <td style="text-align:left;"> numeric </td>
-   <td style="text-align:left;"> 0 </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Describes the simulation time at which the first plot event should occur. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .plotInterval </td>
-   <td style="text-align:left;"> numeric </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Describes the simulation time interval between plot events. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .plotNumPixGroup </td>
-   <td style="text-align:left;"> integer </td>
-   <td style="text-align:left;"> 10 </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> When plotting the yield curves, this is how many unique pixel groups will be randomly selected and plotted. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .plotMaps </td>
-   <td style="text-align:left;"> logical </td>
-   <td style="text-align:left;"> TRUE </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Controls whether maps should be plotted or not. Set to `FALSE` if `P(sim)$.plots == NA` </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .useCache </td>
-   <td style="text-align:left;"> character </td>
-   <td style="text-align:left;"> postSpin.... </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Should caching of events or module be used? </td>
-  </tr>
-</tbody>
-</table>
 
 ## Module functioning
 
@@ -281,55 +130,22 @@ The merchantable proportion of stemwood biomass is calculated in this way for ea
 ![](https://raw.githubusercontent.com/PredictiveEcology/LandRCBM/main/manual/images/merchantabilityFit1.png){fig-align="center" width="650"}
 *figure 1: comparison between merchantable proportion curves from the fitted function used in `Biomass_yieldTables` and the equations from @boudewyn2007 for a number of species*
 
-## Outputs
+### Outputs
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
-<caption>List of module output objects and their description.</caption>
- <thead>
-  <tr>
-   <th style="text-align:left;"> Name </th>
-   <th style="text-align:left;"> Class </th>
-   <th style="text-align:left;"> Description </th>
-  </tr>
- </thead>
-<tbody>
-  <tr>
-   <td style="text-align:left;"> aboveGroundBiomass </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Above ground biomass (metric tonnes of carbon/ha) in each pool for each pixel and cohort. Gets updated at each timestep. Columns are `pixelIndex`, `speciesCode`, `age`, `merch`, `foliage`, and `other`. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> cbm_vars </td>
-   <td style="text-align:left;"> list </td>
-   <td style="text-align:left;"> List of 5 data tables defining active cohorts in the current year: key, parameters, pools, flux, and state. This is created initially during the spinup and updated each year. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> cohortDT </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Cohort-level information. Columns are `cohortID`, `pixelIndex`, `age`, and `gcID`. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> gcIncrements </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Increments (metric tonnes of carbon/ha) in each pool for each pixel and cohort. Gets updated at each timestep. Columns are `gcID`, `age`,`merch_inc`, `foliage_inc`, and `other_inc`. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> gcMeta </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Growth curve-level information. Columns are `gcID`, `speciesCode`, and `sw` </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> summaryAGB </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Sum of carbon mass for each species and above ground pool at each timestep across the landscape. Columns are `year`, `speciesCode`, `merch`, `foliage`, `other`. </td>
-  </tr>
-</tbody>
-</table>
+| Name              | Class      | Description                                                     |
+|-------------------|------------|-----------------------------------------------------------------|
+| aboveGroundBiomass | Data table | Above ground biomass in each pool for each pixel and cohort    |
+| cbm_vars          | List       | List of 5 data tables: key, parameters, pools, flux, and state  |
+| cohortDT          | Data table | Table of cohort-level attributes                                |
+| gcIncrements      | Data table | Growth increment matrix. Provides increments for each pool in each pixel and cohort |
+| gcMeta            | Data table | Growth curve metadata                                           |
+| summaryAGB        | Data table | Sum of carbon mass for each species and above ground pools at each time step |
 
-## Links to other modules
+
+### Links to other modules
 
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
-- [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
+- [CBM_datPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
 - [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass)
 - [CBM_core](https://github.com/PredictiveEcology/CBM_core)
 - [Biomass_borealDataPrep](https://github.com/PredictiveEcology/Biomass_borealDataPrep)
