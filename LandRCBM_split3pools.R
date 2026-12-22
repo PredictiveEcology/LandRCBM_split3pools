@@ -34,7 +34,8 @@ defineModule(sim, list(
     defineParameter(".plotMaps", "logical", TRUE, NA, NA,
                     "Controls whether maps should be plotted or not. Set to `FALSE` if `P(sim)$.plots == NA`"),
     defineParameter(".useCache", "character", "postSpinupAdjustBiomass", NA, NA,
-                    "Should caching of events or module be used?")
+                    "Should caching of events or module be used?"),
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA, "Study area buffer distance required to prevent edge effects")
   ),
   inputObjects = bindrows(
     expectsInput(
